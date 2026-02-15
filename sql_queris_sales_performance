@@ -1,0 +1,34 @@
+Here is the discription and sql queris of linkedin post i shared:
+1.Finding Monthly revenue:
+SELECT 
+    DATE_TRUNC('month', order_date) AS month,
+    SUM(total_revenue) AS monthly_revenue
+FROM sales_data
+GROUP BY month
+ORDER BY month;
+
+2.Top 5 product sold
+SELECT 
+    product_name,
+    SUM(total_revenue) AS revenue
+FROM sales_data
+GROUP BY product_name
+ORDER BY revenue DESC
+LIMIT 5;
+
+3.Top 3 customers
+SELECT 
+    customer_name,
+    SUM(total_revenue) AS revenue
+FROM sales_data
+GROUP BY customer_name
+ORDER BY revenue DESC
+LIMIT 3;
+
+4.Rank Products Using Window Function
+SELECT 
+    product_name,
+    SUM(total_revenue) AS revenue,
+    RANK() OVER (ORDER BY SUM(total_revenue) DESC) AS revenue_rank
+FROM sales_data
+GROUP BY product_name;
